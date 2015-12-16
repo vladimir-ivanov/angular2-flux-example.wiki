@@ -1,6 +1,6 @@
 Welcome to the angular2-flux-example wiki!
 
-Testing in angular2
+# Testing in angular2
 
 The obvious tool of choice here is karma js with jasmine (enforced by the angular2/testing module, and also angular2 internal tests.
 
