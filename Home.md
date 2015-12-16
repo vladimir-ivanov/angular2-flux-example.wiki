@@ -17,6 +17,39 @@ The easiest of all is Pipes, as they behave as/ are essentially static methods.
 
 First of all lets define the karma.conf.js file:
 
-
-
+`  config.set({
+        basePath: '',
+        frameworks: ['jasmine', 'es6-shim'],
+        files: [
+            'src/vendors.ts',
+            'node_modules/zone.js/dist/jasmine-patch.js',
+        //    { pattern: 'dom-adapter-config.js', watched: false },
+            {pattern: 'test/**/*-spec.ts', watched: false}
+        ],
+        exclude: [],
+        preprocessors: {
+      //      'dom-adapter-config.js': ['webpack'],
+            'src/vendors.ts': ['webpack', 'sourcemap'],
+            'test/**/*-spec.ts': ['webpack', 'sourcemap']
+        },
+        webpack: {
+            resolve: {
+                root: __dirname,
+                extensions: ['', '.ts', '.js', '.json']
+            },
+            devtool: 'inline-source-map',
+            module: {
+                loaders: [
+                    {
+                        test: /\.tsx?$/, loader: 'ts-loader', exclude: [
+                        /node_modules/
+                    ]
+                    },
+                    {test: /\.json$/, loader: 'json'},
+                    {test: /\.html$/, loader: 'raw'}
+                ]
+            },
+            stats: {colors: true, reasons: true},
+            debug: false
+        },`
 
