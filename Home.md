@@ -45,4 +45,21 @@ First of all lets define the important bits in karma.conf.js file:
             }
         }`
 
-where src/vendor.ts contains the import pollyfills for angular2 
+where src/vendors.ts contains the import statemens for all vendor dependencies e.g.
+`import "es6-promise";
+import "es6-shim";
+import "reflect-metadata";
+import "zone.js/dist/zone-microtask";
+import "zone.js/dist/long-stack-trace-zone";
+
+
+import "angular2/platform/browser";
+import "angular2/platform/common_dom";
+import "angular2/core";
+import "angular2/router";
+import "angular2/http";
+
+import "rxjs";
+
+import "flux";
+import "immutable";`
