@@ -15,20 +15,16 @@ Angular2 has got three types of concepts, which require slightly different setup
 
 The easiest of all is Pipes, as they behave as/ are essentially static methods.
 
-First of all lets define the karma.conf.js file:
+First of all lets define the important bits in karma.conf.js file:
 
 `  config.set({
-        basePath: '',
         frameworks: ['jasmine', 'es6-shim'],
         files: [
             'src/vendors.ts',
             'node_modules/zone.js/dist/jasmine-patch.js',
-        //    { pattern: 'dom-adapter-config.js', watched: false },
             {pattern: 'test/**/*-spec.ts', watched: false}
         ],
-        exclude: [],
         preprocessors: {
-      //      'dom-adapter-config.js': ['webpack'],
             'src/vendors.ts': ['webpack', 'sourcemap'],
             'test/**/*-spec.ts': ['webpack', 'sourcemap']
         },
@@ -44,12 +40,9 @@ First of all lets define the karma.conf.js file:
                         test: /\.tsx?$/, loader: 'ts-loader', exclude: [
                         /node_modules/
                     ]
-                    },
-                    {test: /\.json$/, loader: 'json'},
-                    {test: /\.html$/, loader: 'raw'}
+                    }
                 ]
-            },
-            stats: {colors: true, reasons: true},
-            debug: false
-        },`
+            }
+        }`
 
+where src/vendor.ts contains the import pollyfills for angular2 
