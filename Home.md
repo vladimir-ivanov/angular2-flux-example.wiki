@@ -68,3 +68,45 @@ import "angular2/http";
 
 import "rxjs";`
 
+Next testing a Pipe:
+import {Pipe} from "angular2/core";
+
+@Pipe({ name: "upperCase" })
+export class UpperCasePipe {
+    transform(value: string) {
+        return value.toUpperCase();
+    }
+}
+
+and the test for it:
+
+import {
+    it,
+    describe,
+    expect
+} from "angular2/testing";
+import {UpperCasePipe} from "../../src/home/upper-case-pipe";
+
+describe("UpperCasePipe", () => {
+    it("should convert the string passed to it to uppercase", () => {
+        let upperCasePipe = new UpperCasePipe();
+
+        expect(upperCasePipe.transform("angular2 ")).toEqual("ANGULAR2 ");
+    });
+});
+
+The test here can be simply done without involving the angular injector - which makes the code framework agnostic. 
+The import statements can also be excluded, as they are just wrapper for the global.it, global.describe etc, injected by jasmine into the global object. Not much of an advantage here except perhaps some of the jasmine d.ts definitions come for free.
+So the following also works (which can be ported to any framework as it is ECMA6 compliant):
+
+import {UpperCasePipe} from "../../src/home/upper-case-pipe";
+
+describe("UpperCasePipe", () => {
+    it("should convert the string passed to it to uppercase", () => {
+        let upperCasePipe = new UpperCasePipe();
+
+        expect(upperCasePipe.transform("angular2 ")).toEqual("ANGULAR2 ");
+    });
+});
+
+
